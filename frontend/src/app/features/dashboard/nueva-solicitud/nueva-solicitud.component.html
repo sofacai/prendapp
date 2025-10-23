@@ -1,0 +1,316 @@
+<div class="nueva-solicitud-page">
+  <div class="page-header">
+    <h1 class="page-title">Nueva Solicitud</h1>
+    <p class="page-subtitle">Completa los datos para crear una nueva solicitud de préstamo prendario</p>
+  </div>
+
+  <!-- Barra de progreso -->
+  <div class="progress-bar">
+    <div class="progress-fill" [style.width.%]="calcularProgreso()"></div>
+  </div>
+
+  <!-- Contenido del paso actual -->
+  <div class="wizard-content">
+    <!-- Step 1: Datos del Vehículo -->
+    <div class="step-content" *ngIf="currentStep === 1">
+      <!-- Título con separador -->
+      <div class="section-header">
+        <h2 class="section-title">Datos del Vehículo</h2>
+      </div>
+
+      <div class="form-container">
+        <!-- Tipo de Vehículo -->
+        <div class="form-section">
+          <label class="form-label">Tipo de Vehículo</label>
+          <div class="button-group-2col">
+            <button
+              type="button"
+              class="option-btn"
+              [class.selected]="tipoVehiculo === 'auto'"
+              (click)="seleccionarTipoVehiculo('auto')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
+                <circle cx="6.5" cy="16.5" r="2.5"/>
+                <circle cx="16.5" cy="16.5" r="2.5"/>
+              </svg>
+              <span>Auto</span>
+            </button>
+            <button
+              type="button"
+              class="option-btn"
+              [class.selected]="tipoVehiculo === 'camion'"
+              (click)="seleccionarTipoVehiculo('camion')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <span>Camión</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Condición -->
+        <div class="form-section">
+          <label class="form-label">Condición</label>
+          <div class="button-group-2col">
+            <button
+              type="button"
+              class="option-btn"
+              [class.selected]="condicion === 'nuevo'"
+              (click)="seleccionarCondicion('nuevo')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Nuevo</span>
+            </button>
+            <button
+              type="button"
+              class="option-btn"
+              [class.selected]="condicion === 'usado'"
+              (click)="seleccionarCondicion('usado')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Usado</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Año -->
+        <div class="form-section">
+          <label class="form-label" for="anio">Año</label>
+          <div class="autocomplete-wrapper">
+            <input
+              type="text"
+              id="anio"
+              class="form-input"
+              [(ngModel)]="searchAnio"
+              (ngModelChange)="onSearchAnioChange()"
+              (focus)="onAnioFocus()"
+              (blur)="onAnioBlur()"
+              placeholder="Buscar año..."
+              maxlength="4">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+
+            <!-- Dropdown de resultados -->
+            <div class="autocomplete-dropdown" *ngIf="showAnioDropdown && aniosFiltrados.length > 0">
+              <div
+                *ngFor="let year of aniosFiltrados"
+                class="autocomplete-option"
+                [class.selected]="anio === year"
+                (mousedown)="seleccionarAnio(year)">
+                {{ year }}
+              </div>
+            </div>
+
+            <!-- Sin resultados -->
+            <div class="autocomplete-dropdown" *ngIf="showAnioDropdown && aniosFiltrados.length === 0">
+              <div class="autocomplete-empty">No se encontraron años</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modelo con buscador -->
+        <div class="form-section">
+          <label class="form-label" for="modelo">Modelo</label>
+          <div class="autocomplete-wrapper">
+            <input
+              type="text"
+              id="modelo"
+              class="form-input"
+              [(ngModel)]="searchModelo"
+              (ngModelChange)="onSearchModeloChange()"
+              (focus)="onModeloFocus()"
+              (blur)="onModeloBlur()"
+              placeholder="Buscar modelo..."
+              [disabled]="!anio">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+
+            <!-- Dropdown de resultados -->
+            <div class="autocomplete-dropdown" *ngIf="showModeloDropdown && vehiculosFiltrados.length > 0">
+              <div
+                *ngFor="let vehiculo of vehiculosFiltrados"
+                class="autocomplete-option"
+                [class.selected]="vehiculoSeleccionado?.codia === vehiculo.codia"
+                (mousedown)="seleccionarModelo(vehiculo)">
+                {{ vehiculo.nombre }}
+              </div>
+            </div>
+
+            <!-- Sin resultados -->
+            <div class="autocomplete-dropdown" *ngIf="showModeloDropdown && vehiculosFiltrados.length === 0">
+              <div class="autocomplete-empty">No se encontraron modelos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de navegación -->
+        <div class="form-actions">
+          <button
+            class="btn btn-secondary"
+            routerLink="/dashboard">
+            Volver
+          </button>
+          <button
+            class="btn btn-primary"
+            (click)="siguiente()"
+            [disabled]="!puedeAvanzar()">
+            Siguiente
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Condiciones del Préstamo -->
+    <div class="step-content" *ngIf="currentStep === 2">
+      <!-- Título con separador -->
+      <div class="section-header">
+        <h2 class="section-title">Condiciones del Préstamo</h2>
+      </div>
+
+      <div class="form-container">
+        <!-- Resumen del vehículo elegido -->
+        <div class="vehicle-summary">
+          <h3 class="summary-title">{{ vehiculoSeleccionado?.nombre }}</h3>
+          <div class="summary-meta">{{ condicion === 'nuevo' ? 'NUEVO' : 'USADO' }} - {{ anio }}</div>
+          <div class="summary-price">Valor de referencia: {{ getValorReferencia() }}</div>
+        </div>
+
+        <!-- Canal y Plan -->
+        <div class="form-row">
+          <div class="form-section">
+            <label class="form-label" for="canal">Canal</label>
+            <div class="autocomplete-wrapper">
+              <input
+                type="text"
+                id="canal"
+                class="form-input"
+                [(ngModel)]="searchCanal"
+                (ngModelChange)="onSearchCanalChange()"
+                (focus)="onCanalFocus()"
+                (blur)="onCanalBlur()"
+                placeholder="Buscar canal...">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+
+              <!-- Dropdown de resultados -->
+              <div class="autocomplete-dropdown" *ngIf="showCanalDropdown && canalesFiltrados.length > 0">
+                <div
+                  *ngFor="let c of canalesFiltrados"
+                  class="autocomplete-option"
+                  [class.selected]="canal === c"
+                  (mousedown)="seleccionarCanal(c)">
+                  Canal {{ c }}
+                </div>
+              </div>
+
+              <!-- Sin resultados -->
+              <div class="autocomplete-dropdown" *ngIf="showCanalDropdown && canalesFiltrados.length === 0">
+                <div class="autocomplete-empty">No se encontraron canales</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label" for="plan">Plan</label>
+            <div class="autocomplete-wrapper">
+              <input
+                type="text"
+                id="plan"
+                class="form-input"
+                [(ngModel)]="searchPlan"
+                (ngModelChange)="onSearchPlanChange()"
+                (focus)="onPlanFocus()"
+                (blur)="onPlanBlur()"
+                placeholder="Buscar plan...">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+
+              <!-- Dropdown de resultados -->
+              <div class="autocomplete-dropdown" *ngIf="showPlanDropdown && planesFiltrados.length > 0">
+                <div
+                  *ngFor="let p of planesFiltrados"
+                  class="autocomplete-option"
+                  [class.selected]="plan === p.value"
+                  (mousedown)="seleccionarPlan(p)">
+                  {{ p.label }}
+                </div>
+              </div>
+
+              <!-- Sin resultados -->
+              <div class="autocomplete-dropdown" *ngIf="showPlanDropdown && planesFiltrados.length === 0">
+                <div class="autocomplete-empty">No se encontraron planes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monto -->
+        <div class="form-section">
+          <label class="form-label" for="monto">Monto del préstamo</label>
+          <div class="monto-display">{{ formatearMonto(monto) }}</div>
+          <input
+            type="range"
+            id="monto"
+            class="range-slider"
+            [(ngModel)]="monto"
+            [min]="montoMin"
+            [max]="montoMax"
+            [step]="100000">
+        </div>
+
+        <!-- Cuotas -->
+        <div class="form-section">
+          <label class="form-label">Cantidad de cuotas</label>
+          <div class="cuotas-selector">
+            <button
+              *ngFor="let opcion of opcionesCuotas"
+              type="button"
+              class="cuota-tag"
+              [class.selected]="cuotas === opcion"
+              (click)="seleccionarCuotas(opcion)">
+              {{ opcion }} cuotas
+            </button>
+          </div>
+        </div>
+
+        <!-- Cálculo de cuotas -->
+        <div class="cuotas-detalle" *ngIf="cuotas">
+          <div class="cuota-item">
+            <span class="cuota-label">Primera cuota:</span>
+            <span class="cuota-valor">{{ formatearMonto(calcularPrimerCuota()) }}</span>
+          </div>
+          <div class="cuota-item">
+            <span class="cuota-label">Cuota promedio:</span>
+            <span class="cuota-valor">{{ formatearMonto(calcularCuotaPromedio()) }}</span>
+          </div>
+          <div class="cuota-item">
+            <span class="cuota-label">Última cuota:</span>
+            <span class="cuota-valor">{{ formatearMonto(calcularUltimaCuota()) }}</span>
+          </div>
+        </div>
+
+        <!-- Botones de navegación -->
+        <div class="form-actions">
+          <button
+            class="btn btn-primary"
+            routerLink="/dashboard">
+            Cerrar simulación
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

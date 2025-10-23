@@ -96,6 +96,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Reset form elements to inherit font */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* Global Link Styles */
 a {
   color: var(--gray-600);

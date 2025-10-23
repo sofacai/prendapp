@@ -9,7 +9,12 @@
       "Bash(dir /B \"C:\\Users\\sofig_avk9zg1\\Documents\\Supervielle\\Digital\\PrendApp\\frontend\\src\\assets\")",
       "Bash(if not exist \"src\\assets\" mkdir \"src\\assets\")",
       "Bash(git init)",
-      "Bash(git add .)"
+      "Bash(git add .)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: PrendApp - Sistema de préstamos prendarios\n\n- Setup Angular 19 project con standalone components\n- Implementación de sistema de autenticación con mock\n- Dashboard principal con sidebar colapsable\n- Home con tarjetas de estadísticas y accesos rápidos\n- Sistema de filtrado de solicitudes (Aprobadas, Pendientes, Rechazadas, Para Liquidar, Desestimadas, Pagadas)\n- Componente compartido de lista de operaciones/solicitudes\n- Mock data service con 60 operaciones de prueba\n- Diseño responsive con sistema de diseño personalizado\n- Variables CSS para theming (color primario: #b10f36)\n- Tipografía Inter\n- Assets personalizados (logo.webp, icon.webp)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git remote add origin https://github.com/sofacai/prendapp.git)",
+      "Bash(git branch -M main)",
+      "Bash(git push -u origin main)",
+      "Bash(ng generate component features/dashboard/nueva-solicitud --skip-tests)"
     ],
     "deny": [],
     "ask": []

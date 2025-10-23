@@ -16,13 +16,17 @@ export const routes: Routes = [
     loadComponent: () => import('./features/dashboard/dashboard.component').then(c => c.DashboardComponent),
     canActivate: [AuthGuard],
     children: [
-      { 
-        path: '', 
+      {
+        path: '',
         loadComponent: () => import('./features/dashboard/home/home.component').then(c => c.HomeComponent)
       },
-      { 
-        path: 'profile', 
+      {
+        path: 'profile',
         loadComponent: () => import('./features/profile/profile.component').then(c => c.ProfileComponent)
+      },
+      {
+        path: 'nueva-solicitud',
+        loadComponent: () => import('./features/dashboard/nueva-solicitud/nueva-solicitud.component').then(c => c.NuevaSolicitudComponent)
       }
     ]
   },
