@@ -1,0 +1,25 @@
+<div class="operaciones-list">
+  <div *ngFor="let op of operaciones" class="operacion-item">
+    <div class="operacion-indicator" [class]="getEstadoClass(op.nombreEstado)"></div>
+
+    <div class="operacion-content">
+      <div class="operacion-header">
+        <h4 class="operacion-cliente">{{ op.apellido }}, {{ op.nombre }}</h4>
+      </div>
+
+      <div class="operacion-details">
+        <p class="operacion-canal">{{ op.nombreCanal }}</p>
+        <p class="operacion-code">#{{ formatOperacionId(op.idOperacion) }} | {{ op.nombreEstado }}</p>
+      </div>
+    </div>
+
+    <div class="operacion-amount">
+      <div class="amount-value">{{ formatCurrency(op.capitalSolicitado) }}</div>
+      <div class="amount-detail">{{ op.plazo }} cuotas</div>
+    </div>
+  </div>
+
+  <div *ngIf="operaciones.length === 0" class="empty-state">
+    <p>No hay operaciones para mostrar</p>
+  </div>
+</div>

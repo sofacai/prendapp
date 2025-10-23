@@ -1,0 +1,61 @@
+<div class="verify-email-page">
+  <div class="verify-container">
+    <div class="verify-card">
+      <!-- Loading State -->
+      <div *ngIf="loading" class="verify-content text-center">
+        <div class="spinner">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z"/>
+            <path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"/>
+          </svg>
+        </div>
+        <h2 class="verify-title">Verificando tu email...</h2>
+        <p class="verify-subtitle">Por favor espera mientras verificamos tu dirección de email.</p>
+      </div>
+
+      <!-- Success State -->
+      <div *ngIf="!loading && success" class="verify-content text-center">
+        <div class="success-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <h2 class="verify-title success">¡Email Verificado!</h2>
+        <p class="verify-subtitle">
+          Tu dirección de email ha sido verificada exitosamente. 
+          Ahora puedes iniciar sesión con tu cuenta.
+        </p>
+        <p class="redirect-info">
+          Serás redirigido al login en unos segundos...
+        </p>
+        <button class="btn btn-primary" (click)="goToLogin()">
+          Ir al Login Ahora
+        </button>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="!loading && !success" class="verify-content text-center">
+        <div class="error-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+        </div>
+        <h2 class="verify-title error">Error de Verificación</h2>
+        <p class="verify-subtitle error">{{ errorMessage }}</p>
+        <div class="verify-actions">
+          <button class="btn btn-primary" (click)="goToLogin()">
+            Ir al Login
+          </button>
+          <button class="btn btn-secondary" (click)="resendVerification()">
+            Reenviar Verificación
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="verify-footer">
+      <p>¿Necesitas ayuda? <a routerLink="/auth/login">Volver al login</a></p>
+    </div>
+  </div>
+</div>

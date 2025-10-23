@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /B)",
+      "Bash(dir \"C:\\Users\\sofig_avk9zg1\\Documents\\Supervielle\\Digital\\PrendApp\")",
+      "Bash(dir \"C:\\Users\\sofig_avk9zg1\\Documents\\Supervielle\\Digital\\PrendApp\\frontend\")",
+      "Bash(dir \"C:\\Users\\sofig_avk9zg1\\Documents\\Supervielle\\Digital\\PrendApp\\frontend\\src\\app\")",
+      "Bash(dir /s /b \"C:\\Users\\sofig_avk9zg1\\Documents\\Supervielle\\Digital\\PrendApp\\frontend\\src\\app\")",
+      "Bash(dir /B \"C:\\Users\\sofig_avk9zg1\\Documents\\Supervielle\\Digital\\PrendApp\\frontend\\src\\assets\")",
+      "Bash(if not exist \"src\\assets\" mkdir \"src\\assets\")",
+      "Bash(git init)",
+      "Bash(git add .)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,146 @@
+<div class="auth-layout">
+  <div class="auth-container">
+    <!-- Left side - Admin Register Form -->
+    <div class="auth-form-section">
+      <div class="auth-form-content">
+        <div class="auth-header">
+          <h1 class="auth-title">Registro de Administrador</h1>
+          <p class="auth-subtitle">Crear cuenta de administrador</p>
+        </div>
+
+        <!-- Admin Register Form -->
+        <form [formGroup]="adminForm" (ngSubmit)="onSubmit()" class="auth-form">
+          <!-- Name Fields Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                placeholder="Nombre"
+                class="form-input"
+                [class.error]="isFieldInvalid('firstName')"
+              />
+              <div class="error-message" *ngIf="isFieldInvalid('firstName')">
+                {{ getFieldError('firstName') }}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                placeholder="Apellido"
+                class="form-input"
+                [class.error]="isFieldInvalid('lastName')"
+              />
+              <div class="error-message" *ngIf="isFieldInvalid('lastName')">
+                {{ getFieldError('lastName') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Email"
+              class="form-input"
+              [class.error]="isFieldInvalid('email')"
+            />
+            <div class="error-message" *ngIf="isFieldInvalid('email')">
+              {{ getFieldError('email') }}
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <div class="password-input-wrapper">
+              <input
+                id="password"
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                placeholder="Contraseña"
+                class="form-input"
+                [class.error]="isFieldInvalid('password')"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="hidePassword = !hidePassword"
+              >
+                <svg *ngIf="hidePassword" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z"/>
+                </svg>
+                <svg *ngIf="!hidePassword" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.83 9L15 12.16V12a3 3 0 0 0-3-3h-.17zm-4.3.8l1.55 1.55c-.05.21-.08.42-.08.65a3 3 0 0 0 3 3c.22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53a5 5 0 0 1-5-5c0-.79.2-1.53.53-2.2zm-.78 4.78l2.29 2.29c.85-.4 1.61-.98 2.23-1.71L9.73 13.8a5 5 0 0 1-2.98.78zm10.42-3.37L18.73 9.7c.85.4 1.61.98 2.23 1.71L19.42 13c-.67-.33-1.41-.53-2.2-.53l-1.55-1.55c.05-.21.08-.42.08-.65.17 0 .33.03.48.08l2.29-2.29z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="error-message" *ngIf="isFieldInvalid('password')">
+              {{ getFieldError('password') }}
+            </div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <div class="password-input-wrapper">
+              <input
+                id="confirmPassword"
+                [type]="hideConfirmPassword ? 'password' : 'text'"
+                formControlName="confirmPassword"
+                placeholder="Confirmar Contraseña"
+                class="form-input"
+                [class.error]="isFieldInvalid('confirmPassword')"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="hideConfirmPassword = !hideConfirmPassword"
+              >
+                <svg *ngIf="hideConfirmPassword" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z"/>
+                </svg>
+                <svg *ngIf="!hideConfirmPassword" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.83 9L15 12.16V12a3 3 0 0 0-3-3h-.17zm-4.3.8l1.55 1.55c-.05.21-.08.42-.08.65a3 3 0 0 0 3 3c.22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53a5 5 0 0 1-5-5c0-.79.2-1.53.53-2.2zm-.78 4.78l2.29 2.29c.85-.4 1.61-.98 2.23-1.71L9.73 13.8a5 5 0 0 1-2.98.78zm10.42-3.37L18.73 9.7c.85.4 1.61.98 2.23 1.71L19.42 13c-.67-.33-1.41-.53-2.2-.53l-1.55-1.55c.05-.21.08-.42.08-.65.17 0 .33.03.48.08l2.29-2.29z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="error-message" *ngIf="isFieldInvalid('confirmPassword')">
+              {{ getFieldError('confirmPassword') }}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="!adminForm.valid || (loading$ | async)"
+          >
+            <span *ngIf="!(loading$ | async)">Crear Cuenta de Administrador</span>
+            <span *ngIf="loading$ | async">Creando Cuenta...</span>
+          </button>
+        </form>
+
+        <!-- Note about email verification -->
+        <div class="auth-notice">
+          <p><strong>Nota:</strong> Se enviará un email de verificación para activar la cuenta.</p>
+        </div>
+
+        <!-- Login Link -->
+        <div class="auth-footer">
+          <p>¿Ya tienes cuenta? <a routerLink="/auth/login" class="link">Iniciar sesión</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right side - Background/Image -->
+    <div class="auth-background-section">
+      <div class="background-content">
+        <div class="background-overlay"></div>
+      </div>
+    </div>
+  </div>
+</div>

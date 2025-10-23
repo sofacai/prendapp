@@ -1,0 +1,204 @@
+<div class="dashboard-home">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle" *ngIf="currentUser">
+        Bienvenido, {{ currentUser.firstName }} {{ currentUser.lastName }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Accesos Directos -->
+  <div class="quick-access-section">
+    <div class="grid-3">
+      <a routerLink="/dashboard" class="action-card">
+        <div class="card-icon" style="background: #fce8ec;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b10f36" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3 class="card-title">Simulador</h3>
+          <p class="card-description">Simula préstamos y calcula cuotas para tus clientes</p>
+        </div>
+        <svg class="card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <a routerLink="/dashboard" class="action-card">
+        <div class="card-icon" style="background: #fce8ec;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b10f36" stroke-width="2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3 class="card-title">Nueva Solicitud</h3>
+          <p class="card-description">Crea una nueva solicitud de préstamo prendario</p>
+        </div>
+        <svg class="card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <a routerLink="/dashboard" class="action-card">
+        <div class="card-icon" style="background: #fce8ec;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b10f36" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3 class="card-title">Seguros</h3>
+          <p class="card-description">Gestiona los seguros asociados a los préstamos</p>
+        </div>
+        <svg class="card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-section">
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-icon success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">24</h3>
+          <p class="stat-label">Operaciones Aprobadas</p>
+          <p class="stat-change positive">↑ +12%</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon warning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">8</h3>
+          <p class="stat-label">En Análisis</p>
+          <p class="stat-change neutral">— Sin cambios</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">3</h3>
+          <p class="stat-label">Para Liquidar</p>
+          <p class="stat-change negative">↓ -5%</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">$2.4M</h3>
+          <p class="stat-label">Monto Total</p>
+          <p class="stat-change positive">↑ +18%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Últimas Solicitudes -->
+  <div class="operations-section">
+    <div class="section-header-with-filters">
+      <h2 class="section-title">Últimas Solicitudes</h2>
+
+      <!-- Filtros -->
+      <div class="filters-row">
+        <div class="filters-container">
+          <button
+            class="filter-tag"
+            [class.active]="filtroActual === 'todos'"
+            (click)="filtrarOperaciones('todos')">
+            Todos
+          </button>
+          <button
+            class="filter-tag success"
+            [class.active]="filtroActual === 'aprobadas'"
+            (click)="filtrarOperaciones('aprobadas')">
+            <span class="filter-indicator"></span>
+            Aprobadas
+          </button>
+          <button
+            class="filter-tag warning"
+            [class.active]="filtroActual === 'pendientes'"
+            (click)="filtrarOperaciones('pendientes')">
+            <span class="filter-indicator"></span>
+            Pendientes
+          </button>
+          <button
+            class="filter-tag error"
+            [class.active]="filtroActual === 'rechazadas'"
+            (click)="filtrarOperaciones('rechazadas')">
+            <span class="filter-indicator"></span>
+            Rechazadas
+          </button>
+          <button
+            class="filter-tag violet"
+            [class.active]="filtroActual === 'liquidar'"
+            (click)="filtrarOperaciones('liquidar')">
+            <span class="filter-indicator"></span>
+            Para Liquidar
+          </button>
+          <button
+            class="filter-tag neutral"
+            [class.active]="filtroActual === 'desestimadas'"
+            (click)="filtrarOperaciones('desestimadas')">
+            <span class="filter-indicator"></span>
+            Desestimadas
+          </button>
+          <button
+            class="filter-tag info"
+            [class.active]="filtroActual === 'pagadas'"
+            (click)="filtrarOperaciones('pagadas')">
+            <span class="filter-indicator"></span>
+            Pagadas
+          </button>
+        </div>
+
+        <a routerLink="/dashboard/solicitudes" class="view-all-link">
+          Ver todas
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="operations-container">
+      <app-operaciones-list [operaciones]="operacionesFiltradas"></app-operaciones-list>
+    </div>
+
+    <div class="operations-footer">
+      <a routerLink="/dashboard/solicitudes" class="view-all-link-bottom">
+        Ver todas las solicitudes
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

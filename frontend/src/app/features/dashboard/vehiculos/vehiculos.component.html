@@ -1,0 +1,234 @@
+<div class="vehiculos-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Vehículos</h1>
+      <button class="btn-primary" (click)="openCreateModal()">
+        <i class="icon-plus"></i>
+        Agregar Vehículo
+      </button>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-box">
+        <i class="icon-search"></i>
+        <input 
+          type="text" 
+          placeholder="Buscar por patente, marca, modelo o cliente..." 
+          [(ngModel)]="searchTerm"
+          class="search-input">
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Cargando vehículos...</p>
+  </div>
+
+  <!-- Vehiculos List -->
+  <div *ngIf="!loading" class="vehiculos-grid">
+    <div *ngFor="let vehiculo of filteredVehiculos" class="vehiculo-card">
+      <div class="vehiculo-header">
+        <div class="vehiculo-patente">{{ vehiculo.patente }}</div>
+        <div class="vehiculo-actions">
+          <button class="btn-icon btn-edit" (click)="openEditModal(vehiculo)" title="Editar">
+            <i class="icon-edit"></i>
+          </button>
+          <button class="btn-icon btn-delete" (click)="deleteVehiculo(vehiculo)" title="Eliminar">
+            <i class="icon-trash"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="vehiculo-info">
+        <div class="info-row">
+          <span class="label">Marca:</span>
+          <span class="value">{{ vehiculo.marca }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Modelo:</span>
+          <span class="value">{{ vehiculo.modelo }}</span>
+        </div>
+        <div class="info-row" *ngIf="vehiculo.año">
+          <span class="label">Año:</span>
+          <span class="value">{{ vehiculo.año }}</span>
+        </div>
+        <div class="info-row" *ngIf="vehiculo.color">
+          <span class="label">Color:</span>
+          <span class="value">{{ vehiculo.color }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Cliente:</span>
+          <span class="value client-name">{{ vehiculo.clienteNombre }}</span>
+        </div>
+      </div>
+
+      <div class="vehiculo-stats">
+        <div class="stat">
+          <span class="stat-number">{{ vehiculo.cantidadOrdenesTrabajo }}</span>
+          <span class="stat-label">Órdenes</span>
+        </div>
+      </div>
+
+      <div class="vehiculo-footer">
+        <small>Registrado: {{ vehiculo.createdAt | date:'short' }}</small>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredVehiculos.length === 0" class="empty-state">
+      <div class="empty-icon">🚗</div>
+      <h3>No hay vehículos</h3>
+      <p *ngIf="!searchTerm">Comienza agregando tu primer vehículo</p>
+      <p *ngIf="searchTerm">No se encontraron vehículos con el término "{{ searchTerm }}"</p>
+      <button *ngIf="!searchTerm" class="btn-primary" (click)="openCreateModal()">
+        Agregar Primer Vehículo
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div *ngIf="showModal" class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ modalTitle }}</h2>
+        <button class="btn-close" (click)="closeModal()">×</button>
+      </div>
+
+      <form [formGroup]="vehiculoForm" (ngSubmit)="onSubmit()" class="modal-body">
+        <!-- Patente -->
+        <div class="form-group">
+          <label for="patente">Patente *</label>
+          <input 
+            type="text" 
+            id="patente"
+            formControlName="patente"
+            class="form-control"
+            [class.error]="isFieldInvalid('patente')"
+            placeholder="Ej: ABC123">
+          <div *ngIf="isFieldInvalid('patente')" class="error-message">
+            {{ getFieldError('patente') }}
+          </div>
+        </div>
+
+        <!-- Marca -->
+        <div class="form-group">
+          <label for="marca">Marca *</label>
+          <input 
+            type="text" 
+            id="marca"
+            formControlName="marca"
+            class="form-control"
+            [class.error]="isFieldInvalid('marca')"
+            placeholder="Ej: Toyota">
+          <div *ngIf="isFieldInvalid('marca')" class="error-message">
+            {{ getFieldError('marca') }}
+          </div>
+        </div>
+
+        <!-- Modelo -->
+        <div class="form-group">
+          <label for="modelo">Modelo *</label>
+          <input 
+            type="text" 
+            id="modelo"
+            formControlName="modelo"
+            class="form-control"
+            [class.error]="isFieldInvalid('modelo')"
+            placeholder="Ej: Corolla">
+          <div *ngIf="isFieldInvalid('modelo')" class="error-message">
+            {{ getFieldError('modelo') }}
+          </div>
+        </div>
+
+        <!-- Año -->
+        <div class="form-group">
+          <label for="año">Año</label>
+          <input 
+            type="number" 
+            id="año"
+            formControlName="año"
+            class="form-control"
+            [class.error]="isFieldInvalid('año')"
+            placeholder="Ej: 2020"
+            min="1900"
+            max="2050">
+          <div *ngIf="isFieldInvalid('año')" class="error-message">
+            {{ getFieldError('año') }}
+          </div>
+        </div>
+
+        <!-- Color -->
+        <div class="form-group">
+          <label for="color">Color</label>
+          <input 
+            type="text" 
+            id="color"
+            formControlName="color"
+            class="form-control"
+            placeholder="Ej: Blanco">
+        </div>
+
+        <!-- Cliente -->
+        <div class="form-group">
+          <label for="cliente">Cliente *</label>
+          <div class="cliente-selector">
+            <input 
+              type="text" 
+              [(ngModel)]="clienteSearchTerm"
+              [ngModelOptions]="{standalone: true}"
+              (input)="onClienteSearch()"
+              class="form-control"
+              [class.error]="isFieldInvalid('clienteId')"
+              placeholder="Buscar cliente por nombre, email o WhatsApp...">
+            
+            <!-- Dropdown de clientes -->
+            <div *ngIf="showClienteDropdown" class="clientes-dropdown">
+              <div 
+                *ngFor="let cliente of filteredClientes" 
+                class="cliente-option"
+                (click)="selectCliente(cliente)">
+                <div class="cliente-name">{{ cliente.nombreCompleto }}</div>
+                <div class="cliente-details">{{ cliente.email }} - {{ cliente.whatsApp }}</div>
+              </div>
+            </div>
+
+            <!-- Opción para crear cliente -->
+            <div class="create-cliente-option">
+              <button 
+                type="button" 
+                class="btn-link"
+                (click)="toggleCreateClienteForm()">
+                <i class="icon-plus"></i>
+                Crear nuevo cliente
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="isFieldInvalid('clienteId')" class="error-message">
+            El cliente es obligatorio
+          </div>
+        </div>
+
+        <!-- Formulario crear cliente (básico) -->
+        <div *ngIf="showCreateClienteForm" class="create-cliente-form">
+          <h4>Crear Nuevo Cliente</h4>
+          <p>Para crear un cliente completo, ve a la sección de Clientes.</p>
+          <!-- TODO: Implementar formulario básico de cliente -->
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeModal()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="!vehiculoForm.valid">
+            {{ isEditMode ? 'Actualizar' : 'Crear' }} Vehículo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
