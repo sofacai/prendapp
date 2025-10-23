@@ -1,6 +1,6 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/management-system-frontend/browser",
+  "outputDirectory": "dist/management-system-frontend",
   "rewrites": [
     {
       "source": "/(.*)",
